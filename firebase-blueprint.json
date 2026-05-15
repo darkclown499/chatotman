@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user profile and state information.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "displayName": { "type": "string" },
+        "status": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "isOnline": { "type": "boolean" },
+        "lastSeen": { "type": "string", "format": "date-time" },
+        "role": { "type": "string", "enum": ["user", "admin", "moderator"] },
+        "nameColor": { "type": "string" },
+        "fontColor": { "type": "string" },
+        "bgColor": { "type": "string" },
+        "statusColor": { "type": "string" }
+      },
+      "required": ["id", "displayName", "isOnline", "role"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "A message sent in a chat room.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "type": { "type": "string", "enum": ["text", "system", "image"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "text", "type", "createdAt"]
+    },
+    "WallPost": {
+      "title": "Wall Post",
+      "description": "A post on the public wall.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "content": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "likes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "content", "likes", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User collection indexed by user ID."
+    },
+    "/wall_posts/{postId}": {
+      "schema": "WallPost",
+      "description": "Public wall posts."
+    },
+    "/rooms/{roomId}/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Messages within a specific room."
+    }
+  }
+}

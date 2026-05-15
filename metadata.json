@@ -1,0 +1,6 @@
+{
+  "name": "Chat Media",
+  "description": "A feature-rich Arab community chat application with rooms, private messaging, and user customization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
